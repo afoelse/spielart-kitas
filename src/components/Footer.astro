@@ -1,0 +1,128 @@
+---
+import type { Dict, Lang } from '../i18n';
+import { LOCATIONS } from '../data/site';
+import LangToggle from './LangToggle.astro';
+
+interface Props {
+  lang: Lang;
+  t: Dict;
+  path: string;
+}
+const { lang, t, path } = Astro.props;
+const home = `/${lang}/`;
+
+const menuLinks = [
+  { href: `${home}#philosophie`, label: t.nav.philosophy },
+  { href: `${home}#kitas`, label: t.nav.kitas },
+  { href: `${home}#karriere`, label: t.nav.jobs },
+];
+---
+<footer class="site-footer on-dark">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href={home} aria-label="Spielart">
+        <img
+          class="brand-logo"
+          src="/img/logo.webp"
+          alt=""
+          width="881"
+          height="325"
+          loading="lazy"
+          decoding="async"
+        />
+      </a>
+      <p class="footer-tag">{t.footer.tagline}</p>
+      <LangToggle lang={lang} path={path} label={t.a11y.langLabel} />
+    </div>
+
+    <nav class="footer-col" aria-label={t.footer.menu}>
+      <h3>{t.footer.menu}</h3>
+      <ul class="footer-menu">
+        {menuLinks.map((item) => (
+          <li><a href={item.href}>{item.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <nav class="footer-col" aria-label={t.footer.locations}>
+      <h3>{t.footer.locations}</h3>
+      <ul class="footer-menu">
+        {
+          LOCATIONS.map((loc) => (
+            <li><a href={`${home}#${loc.id}`}>{t[loc.id].switch}</a></li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+
+  <div class="container footer-bottom">
+    <p class="footer-legal">© <span id="year">2026</span> {t.footer.legal}</p>
+    <nav class="footer-links" aria-label={t.footer.imprint}>
+      <a href={`${home}impressum/`}>{t.footer.imprint}</a>
+      <a href={`${home}datenschutz/`}>{t.footer.privacy}</a>
+    </nav>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--moss);
+    color: color-mix(in srgb, var(--sand) 88%, transparent);
+    padding-block: clamp(3rem, 6vw, 4.5rem) 2rem;
+    margin-top: auto;
+  }
+  .site-footer .brand { display: inline-flex; align-items: center; border-radius: var(--r-sm); }
+  .site-footer .brand-logo { display: block; height: 2.6rem; width: auto; }
+
+  .footer-grid {
+    display: grid;
+    gap: clamp(2rem, 4vw, 3rem);
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 640px) {
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (min-width: 1024px) {
+    .footer-grid { grid-template-columns: 1.6fr 1fr 1fr; align-items: start; }
+  }
+
+  .footer-tag {
+    margin: 1rem 0 1.5rem;
+    max-width: 26ch;
+    color: color-mix(in srgb, var(--sand) 78%, transparent);
+  }
+
+  .footer-col h3 {
+    color: #fff;
+    font-size: 0.82rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  .footer-menu { display: grid; gap: 0.7rem; }
+  .footer-menu a {
+    color: color-mix(in srgb, var(--sand) 82%, transparent);
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 3px;
+    transition: color 0.2s ease, text-decoration-color 0.2s ease;
+  }
+  .footer-menu a:hover { color: #fff; text-decoration-color: color-mix(in srgb, #fff 45%, transparent); }
+
+  .footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+    padding-top: 1.5rem;
+    border-top: 1px solid color-mix(in srgb, #fff 15%, transparent);
+    font-size: 0.9rem;
+  }
+  .footer-legal { color: color-mix(in srgb, var(--sand) 70%, transparent); }
+  .footer-links { display: flex; gap: 1.5rem; }
+  .footer-links a { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; transition: text-decoration-color 0.2s ease, color 0.2s ease; }
+  .footer-links a:hover { color: #fff; text-decoration-color: #fff; }
+</style>

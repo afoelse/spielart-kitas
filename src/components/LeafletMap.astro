@@ -1,0 +1,183 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  id: string;
+  lat: number;
+  lng: number;
+  title: string;
+  address: string;
+  accent: string;
+  label: string;
+  directionsHref: string;
+  directionsLabel: string;
+}
+const { id, lat, lng, title, address, accent, label, directionsHref, directionsLabel } = Astro.props;
+---
+<div class="map-wrap">
+  <div
+    id={id}
+    class="map"
+    data-map
+    data-lat={lat}
+    data-lng={lng}
+    data-title={title}
+    data-address={address}
+    data-color={accent}
+    role="group"
+    aria-label={label}
+  >
+  </div>
+  <div class="map__ph" aria-hidden="true">
+    <Icon name="map-pin" size={30} />
+  </div>
+  <a
+    class="map__route"
+    href={directionsHref}
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    <Icon name="route" size={17} />{directionsLabel}
+  </a>
+</div>
+
+<style>
+  .map-wrap {
+    position: relative;
+    border-radius: var(--r-md);
+    overflow: hidden;
+    border: 1px solid var(--hairline);
+    background: var(--sand);
+    isolation: isolate;
+  }
+  .map {
+    height: clamp(240px, 32vw, 300px);
+    width: 100%;
+    background: var(--sand);
+  }
+  .map__ph {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: color-mix(in srgb, var(--moss) 45%, transparent);
+    pointer-events: none;
+    z-index: 1;
+  }
+  .map-wrap.is-loaded .map__ph { display: none; }
+
+  .map__route {
+    position: absolute;
+    top: 0.6rem;
+    right: 0.6rem;
+    z-index: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.45rem 0.8rem;
+    border-radius: var(--r-pill);
+    background: color-mix(in srgb, #fff 92%, transparent);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    box-shadow: var(--shadow-sm);
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--moss);
+  }
+  .map__route:hover { background: #fff; }
+
+  /* Leaflet visual polish (global — tiles are injected at runtime) */
+  :global(.spielart-pin) { background: none; border: none; }
+  :global(.map .leaflet-control-attribution) {
+    font-size: 0.68rem;
+    background: color-mix(in srgb, #fff 82%, transparent);
+  }
+  :global(.map .leaflet-bar a) { color: var(--ink); }
+</style>
+
+<script>
+  const maps = document.querySelectorAll<HTMLElement>('[data-map]');
+  if (maps.length) {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let leafletPromise: Promise<void> | null = null;
+
+    const loadLeaflet = () => {
+      if (leafletPromise) return leafletPromise;
+      leafletPromise = new Promise<void>((resolve, reject) => {
+        const css = document.createElement('link');
+        css.rel = 'stylesheet';
+        css.href = '/vendor/leaflet/leaflet.css';
+        document.head.appendChild(css);
+
+        const js = document.createElement('script');
+        js.src = '/vendor/leaflet/leaflet.js';
+        js.async = true;
+        js.onload = () => resolve();
+        js.onerror = () => reject(new Error('Leaflet failed to load'));
+        document.head.appendChild(js);
+      });
+      return leafletPromise;
+    };
+
+    const pinIcon = (L: any, color: string) => {
+      const svg =
+        '<svg xmlns="http://www.w3.org/2000/svg" width="34" height="44" viewBox="0 0 34 44">' +
+        '<path d="M17 42.5C17 42.5 31.5 30.2 31.5 17.4 31.5 9.4 25 3 17 3S2.5 9.4 2.5 17.4C2.5 30.2 17 42.5 17 42.5Z" ' +
+        'fill="' + color + '" stroke="#24170a" stroke-width="2"/>' +
+        '<circle cx="17" cy="17" r="5" fill="#F7F4EE" stroke="#24170a" stroke-width="1.5"/></svg>';
+      return L.divIcon({
+        className: 'spielart-pin',
+        html: svg,
+        iconSize: [34, 44],
+        iconAnchor: [17, 43],
+        popupAnchor: [0, -40],
+      });
+    };
+
+    const initMap = (el: HTMLElement) => {
+      const L = (window as any).L;
+      if (!L) return;
+      const lat = parseFloat(el.dataset.lat!);
+      const lng = parseFloat(el.dataset.lng!);
+      const map = L.map(el, {
+        scrollWheelZoom: false,
+        zoomAnimation: !reduce,
+        fadeAnimation: !reduce,
+        markerZoomAnimation: !reduce,
+        dragging: !L.Browser.mobile,
+        tap: false,
+      }).setView([lat, lng], 15);
+
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution:
+          '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>',
+      }).addTo(map);
+
+      L.marker([lat, lng], {
+        icon: pinIcon(L, el.dataset.color || '#2f4a3c'),
+        alt: el.dataset.title || '',
+        keyboard: false,
+      })
+        .addTo(map)
+        .bindPopup('<strong>' + el.dataset.title + '</strong><br>' + el.dataset.address);
+
+      el.closest('.map-wrap')?.classList.add('is-loaded');
+    };
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target as HTMLElement;
+          io.unobserve(el);
+          loadLeaflet()
+            .then(() => initMap(el))
+            .catch((err) => console.warn(err));
+        });
+      },
+      { rootMargin: '300px 0px' },
+    );
+    maps.forEach((el) => io.observe(el));
+  }
+</script>

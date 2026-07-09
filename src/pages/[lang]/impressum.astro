@@ -1,0 +1,74 @@
+---
+import LegalPage from '../../components/LegalPage.astro';
+import { LANGS, getDict, type Lang } from '../../i18n';
+import { LEGAL } from '../../data/legal';
+import { IMPRESSUM, LOCATIONS } from '../../data/site';
+
+export function getStaticPaths() {
+  return LANGS.map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params as { lang: Lang };
+const t = getDict(lang);
+const L = LEGAL[lang].impressum;
+---
+<LegalPage
+  lang={lang}
+  t={t}
+  title={L.title}
+  lead={L.lead}
+  metaTitle={`${L.title} · Spielart`}
+  backHome={L.backHome}
+>
+  <dl class="legal-dl">
+    <div>
+      <dt>{L.labProvider}</dt>
+      <dd>{IMPRESSUM.entities.map((e) => <span>{e.name}</span>)}</dd>
+    </div>
+
+    <div>
+      <dt>{L.labPost}</dt>
+      <dd>{IMPRESSUM.post}</dd>
+    </div>
+
+    <div>
+      <dt>{L.labRep}</dt>
+      <dd>{IMPRESSUM.entities[0].rep}, {IMPRESSUM.entities[0].role}</dd>
+    </div>
+
+    <div>
+      <dt>{L.labRegister}</dt>
+      <dd>
+        {IMPRESSUM.entities.map((e) => <span>{e.name} · {e.hrb}</span>)}
+        <span>{IMPRESSUM.court}</span>
+      </dd>
+    </div>
+
+    <div>
+      <dt>{L.labAuthority}</dt>
+      <dd>{IMPRESSUM.authority}</dd>
+    </div>
+
+    <div>
+      <dt>{L.labContact}</dt>
+      <dd>
+        {LOCATIONS.map((loc) => (
+          <span>
+            Spielart {loc.name}: <a href={`tel:${loc.phoneHref}`}>{loc.phone}</a> ·{' '}
+            <a href={`mailto:${loc.email}`}>{loc.email}</a>
+          </span>
+        ))}
+      </dd>
+    </div>
+
+    <div>
+      <dt>{L.labResponsible}</dt>
+      <dd>{IMPRESSUM.entities[0].rep}, {IMPRESSUM.post}</dd>
+    </div>
+
+    <div>
+      <dt>{L.labDispute}</dt>
+      <dd>{IMPRESSUM.dispute}</dd>
+    </div>
+  </dl>
+</LegalPage>

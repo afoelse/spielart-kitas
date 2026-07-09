@@ -1,0 +1,58 @@
+---
+import LegalPage from '../../components/LegalPage.astro';
+import Icon from '../../components/Icon.astro';
+import { LANGS, getDict, HTML_LANG, type Lang } from '../../i18n';
+import { LEGAL } from '../../data/legal';
+import { IMPRESSUM } from '../../data/site';
+
+export function getStaticPaths() {
+  return LANGS.map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params as { lang: Lang };
+const t = getDict(lang);
+const D = LEGAL[lang].datenschutz;
+
+const updated = new Intl.DateTimeFormat(HTML_LANG[lang], {
+  year: 'numeric',
+  month: 'long',
+}).format(new Date('2026-07-05'));
+---
+<LegalPage
+  lang={lang}
+  t={t}
+  title={D.title}
+  lead={D.lead}
+  metaTitle={`${D.title} · Spielart`}
+  backHome={LEGAL[lang].impressum.backHome}
+>
+  <p class="legal-controller">
+    <strong>{D.labController}:</strong> {IMPRESSUM.entities.map((e) => e.name).join(' · ')}, {IMPRESSUM.post} ·{' '}
+    <a href="mailto:info@spielart-berlin.com">info@spielart-berlin.com</a>
+  </p>
+
+  {
+    D.sections.map((s) => (
+      <section class="legal-block">
+        <h2>{s.h}</h2>
+        {s.p.map((para) => (
+          <p>{para}</p>
+        ))}
+        {s.links && (
+          <ul class="legal-links">
+            {s.links.map((l) => (
+              <li>
+                <a href={l.href} target="_blank" rel="noopener noreferrer">
+                  {l.label}
+                  <Icon name="external-link" size={15} />
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+    ))
+  }
+
+  <p class="legal-updated">{D.updated}: {updated}</p>
+</LegalPage>

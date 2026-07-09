@@ -1,0 +1,122 @@
+---
+import type { Dict } from '../i18n';
+import { srcset, type GalleryImage } from '../data/site';
+
+interface Props {
+  group: string;
+  images: GalleryImage[];
+  t: Dict;
+  /** Max thumbnails shown before collapsing the rest behind a "+N" tile. */
+  maxThumbs?: number;
+  /** Localized overflow label, e.g. "+3 Fotos". */
+  moreLabel?: string;
+}
+const { group, images, t, maxThumbs = 5, moreLabel } = Astro.props;
+
+const full = (img: GalleryImage) => `/img/${img.base}-${img.widths[img.widths.length - 1]}.webp`;
+const small = (img: GalleryImage) => `/img/${img.base}-${img.widths[0]}.webp`;
+
+const [lead, ...thumbs] = images;
+const hiddenCount = Math.max(0, thumbs.length - maxThumbs);
+const hasOverflow = hiddenCount > 0;
+const overflowLabel = moreLabel ?? `+${hiddenCount}`;
+---
+<div class="gallery">
+  <a class="g-lead" href={full(lead)} data-lightbox={group}>
+    <img
+      src={small(lead)}
+      srcset={srcset(lead)}
+      sizes="(min-width: 960px) 42vw, 92vw"
+      width="800"
+      height="533"
+      alt={t.alt[lead.altKey]}
+      loading="lazy"
+      decoding="async"
+    />
+  </a>
+
+  <ul class="g-thumbs">
+    {
+      thumbs.map((img, i) => {
+        const hidden = i >= maxThumbs;
+        const isOverflow = hasOverflow && i === maxThumbs - 1;
+        return (
+          <li class:list={['g-thumb', { 'is-hidden': hidden }]}>
+            <a
+              class:list={['g-thumb-link', { 'has-more': isOverflow }]}
+              href={full(img)}
+              data-lightbox={group}
+              aria-label={isOverflow ? t.a11y.openGallery : undefined}
+            >
+              <img
+                src={small(img)}
+                srcset={srcset(img)}
+                sizes="(min-width: 960px) 14vw, 30vw"
+                width="500"
+                height="500"
+                alt={t.alt[img.altKey]}
+                loading="lazy"
+                decoding="async"
+              />
+              {isOverflow && <span class="g-more" aria-hidden="true">{overflowLabel}</span>}
+            </a>
+          </li>
+        );
+      })
+    }
+  </ul>
+</div>
+
+<style>
+  .gallery { display: grid; gap: 0.6rem; }
+
+  .g-lead {
+    display: block;
+    border-radius: var(--r-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+  }
+  .g-lead img {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    transition: transform 0.5s var(--ease);
+  }
+  .g-lead:hover img { transform: scale(1.04); }
+
+  .g-thumbs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.6rem;
+  }
+  .g-thumb.is-hidden { display: none; }
+  .g-thumb-link {
+    position: relative;
+    display: block;
+    border-radius: var(--r-sm);
+    overflow: hidden;
+  }
+  .g-thumb-link img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    transition: transform 0.5s var(--ease);
+  }
+  .g-thumb-link:hover img { transform: scale(1.06); }
+
+  .g-more {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: color-mix(in srgb, var(--moss) 74%, transparent);
+    color: #fff;
+    font-family: var(--font-head);
+    font-weight: 600;
+    font-size: 0.98rem;
+    text-align: center;
+    padding: 0.5rem;
+    line-height: 1.2;
+  }
+</style>

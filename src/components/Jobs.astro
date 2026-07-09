@@ -1,0 +1,85 @@
+---
+import type { Dict } from '../i18n';
+import { CONTACT_EMAILS } from '../data/site';
+import Icon, { type IconName } from './Icon.astro';
+
+interface Props { t: Dict }
+const { t } = Astro.props;
+
+const careersMail = CONTACT_EMAILS.kaethe;
+const jobs: { icon: IconName; title: string; text: string; cta: string }[] = [
+  { icon: 'heart', title: t.jobs.j1t, text: t.jobs.j1, cta: t.jobs.j1cta },
+  { icon: 'book-open', title: t.jobs.j2t, text: t.jobs.j2, cta: t.jobs.j2cta },
+];
+---
+<section id="karriere" class="section">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <p class="eyebrow">{t.jobs.eyebrow}</p>
+      <h2>{t.jobs.title}</h2>
+    </div>
+
+    <div class="jobs-grid">
+      {
+        jobs.map((job, i) => (
+          <article class="job-card" data-reveal style={`--reveal-delay: ${i * 90}ms`}>
+            <span class="job-icon"><Icon name={job.icon} size={22} /></span>
+            <h3>{job.title}</h3>
+            <p>{job.text}</p>
+            <a
+              class="btn btn--outline"
+              href={`mailto:${careersMail}?subject=${encodeURIComponent(job.title)}`}
+            >
+              {job.cta}<Icon name="arrow-up-right" size={18} />
+            </a>
+          </article>
+        ))
+      }
+    </div>
+
+    <p class="jobs-note" data-reveal>
+      {t.jobs.note} <a href={`mailto:${careersMail}`}>{careersMail}</a>
+    </p>
+  </div>
+</section>
+
+<style>
+  .jobs-grid {
+    display: grid;
+    gap: clamp(1.25rem, 3vw, 2rem);
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 720px) { .jobs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+  .job-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: clamp(1.6rem, 3vw, 2.25rem);
+    border-radius: var(--r-lg);
+    background: var(--sand);
+    border: 1px solid var(--hairline);
+  }
+  .job-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: var(--r-md);
+    background: #fff;
+    color: var(--moss);
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 1.1rem;
+  }
+  .job-card h3 { margin-bottom: 0.55rem; }
+  .job-card p { color: var(--ink-muted); margin-bottom: 1.5rem; }
+  .job-card .btn { margin-top: auto; }
+
+  .jobs-note {
+    text-align: center;
+    margin-top: clamp(1.75rem, 3vw, 2.5rem);
+    color: var(--ink-muted);
+  }
+  .jobs-note a { color: var(--moss); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+</style>

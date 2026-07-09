@@ -1,0 +1,74 @@
+---
+import type { Dict } from '../i18n';
+import Icon, { type IconName } from './Icon.astro';
+
+interface Props { t: Dict }
+const { t } = Astro.props;
+
+const points: { icon: IconName; title: string; text: string }[] = [
+  { icon: 'globe', title: t.philosophy.p1t, text: t.philosophy.p1 },
+  { icon: 'trees', title: t.philosophy.p2t, text: t.philosophy.p2 },
+  { icon: 'book-open', title: t.philosophy.p3t, text: t.philosophy.p3 },
+];
+---
+<section id="philosophie" class="section section--sand">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <p class="eyebrow">{t.philosophy.eyebrow}</p>
+      <h2>{t.philosophy.title}</h2>
+      <p class="lead">{t.philosophy.lead}</p>
+    </div>
+
+    <div class="phil-grid">
+      {
+        points.map((p, i) => (
+          <article class="phil-card" data-reveal style={`--reveal-delay: ${i * 90}ms`}>
+            <span class="phil-icon"><Icon name={p.icon} size={22} /></span>
+            <h3>{p.title}</h3>
+            <p>{p.text}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .phil-grid {
+    display: grid;
+    gap: clamp(1.25rem, 3vw, 2rem);
+    grid-template-columns: 1fr;
+  }
+  /* minmax(0, 1fr) — not plain 1fr — so long German compound words
+     (e.g. "Muttersprachenprinzip") can't inflate their column and
+     leave the three cards unequal in width. */
+  @media (min-width: 720px) {
+    .phil-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  .phil-card {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(1.4rem, 3vw, 2rem);
+    border-radius: var(--r-lg);
+    background: #fff;
+    border: 1px solid var(--hairline);
+    box-shadow: var(--shadow-sm);
+  }
+  .phil-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: var(--r-md);
+    background: color-mix(in srgb, var(--moss) 10%, #fff);
+    color: var(--moss);
+    margin-bottom: 1.1rem;
+  }
+  .phil-card h3 {
+    margin-bottom: 0.5rem;
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+  .phil-card p { color: var(--ink-muted); }
+</style>

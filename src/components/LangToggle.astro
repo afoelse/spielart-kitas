@@ -1,0 +1,62 @@
+---
+import { LANGS, LANG_NAME, switchLocalePath, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  path: string;
+  label: string;
+}
+const { lang, path, label } = Astro.props;
+---
+<nav class="lang" aria-label={label}>
+  {
+    LANGS.map((l) => (
+      <a
+        href={switchLocalePath(path, l)}
+        hreflang={l}
+        lang={l}
+        class:list={['lang-btn', { 'is-active': l === lang }]}
+        aria-current={l === lang ? 'true' : undefined}
+        title={LANG_NAME[l]}
+      >
+        {l.toUpperCase()}
+      </a>
+    ))
+  }
+</nav>
+
+<style>
+  .lang {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.15rem;
+    padding: 0.2rem;
+    border-radius: var(--r-pill);
+    background: color-mix(in srgb, var(--ink) 6%, transparent);
+  }
+  .lang-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.1rem;
+    padding: 0.3rem 0.5rem;
+    border-radius: var(--r-pill);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: color-mix(in srgb, var(--ink) 62%, transparent);
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+  .lang-btn:hover { color: var(--ink); }
+  .lang-btn.is-active {
+    background: #fff;
+    color: var(--moss);
+    box-shadow: var(--shadow-sm);
+  }
+
+  /* Footer variant (on moss green) */
+  :global(.site-footer) .lang { background: color-mix(in srgb, #fff 12%, transparent); }
+  :global(.site-footer) .lang-btn { color: color-mix(in srgb, #fff 72%, transparent); }
+  :global(.site-footer) .lang-btn:hover { color: #fff; }
+  :global(.site-footer) .lang-btn.is-active { background: var(--sand); color: var(--moss); }
+</style>

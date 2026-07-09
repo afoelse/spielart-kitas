@@ -1,0 +1,65 @@
+---
+import type { Dict } from '../i18n';
+import Icon, { type IconName } from './Icon.astro';
+
+interface Props { t: Dict }
+const { t } = Astro.props;
+
+const facts: { icon: IconName; title: string; text: string }[] = [
+  { icon: 'languages', title: t.facts.f1t, text: t.facts.f1 },
+  { icon: 'clock', title: t.facts.f2t, text: t.facts.f2 },
+  { icon: 'leaf', title: t.facts.f3t, text: t.facts.f3 },
+  { icon: 'baby', title: t.facts.f4t, text: t.facts.f4 },
+];
+---
+<section class="section">
+  <div class="container">
+    <div class="section-head facts-head" data-reveal>
+      <h2>{t.facts.title}</h2>
+    </div>
+    <ul class="facts-grid">
+      {
+        facts.map((f, i) => (
+          <li class="fact" data-reveal style={`--reveal-delay: ${i * 80}ms`}>
+            <span class="fact-icon"><Icon name={f.icon} size={24} /></span>
+            <h3 class="fact-title">{f.title}</h3>
+            <p class="fact-text">{f.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .facts-head { max-width: none; text-align: center; margin-inline: auto; margin-bottom: clamp(2rem, 4vw, 3rem); }
+
+  .facts-grid {
+    display: grid;
+    gap: clamp(1rem, 2.5vw, 1.6rem);
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 520px) { .facts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 960px) { .facts-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+  .fact {
+    background: var(--sand);
+    border: 1px solid var(--hairline);
+    border-radius: var(--r-lg);
+    padding: clamp(1.4rem, 2.5vw, 1.9rem);
+    box-shadow: var(--shadow-sm);
+  }
+  .fact-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.1rem;
+    height: 3.1rem;
+    border-radius: 50%;
+    background: #fff;
+    color: color-mix(in srgb, var(--ochre) 78%, var(--ink));
+    margin-bottom: 1.1rem;
+  }
+  .fact-title { font-size: 1.2rem; margin-bottom: 0.4rem; }
+  .fact-text { color: var(--ink-muted); font-size: 0.96rem; }
+</style>

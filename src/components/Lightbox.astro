@@ -1,0 +1,228 @@
+---
+import type { Dict } from '../i18n';
+import Icon from './Icon.astro';
+
+interface Props { t: Dict }
+const { t } = Astro.props;
+---
+<div
+  id="lightbox"
+  class="lightbox"
+  role="dialog"
+  aria-modal="true"
+  aria-label={t.lightbox.label}
+  hidden
+>
+  <button type="button" class="lb-btn lb-close" aria-label={t.lightbox.close}>
+    <Icon name="x" size={26} />
+  </button>
+  <button type="button" class="lb-btn lb-prev" aria-label={t.lightbox.prev}>
+    <Icon name="chevron-left" size={30} />
+  </button>
+
+  <figure class="lb-figure">
+    <img id="lb-img" alt="" decoding="async" />
+    <figcaption id="lb-caption"></figcaption>
+  </figure>
+
+  <button type="button" class="lb-btn lb-next" aria-label={t.lightbox.next}>
+    <Icon name="chevron-right" size={30} />
+  </button>
+  <p id="lb-counter" class="lb-counter" data-template={t.lightbox.counter} aria-live="polite"></p>
+</div>
+
+<style>
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    grid-template-rows: 1fr auto;
+    align-items: center;
+    gap: 0.5rem;
+    padding: clamp(0.75rem, 3vw, 2rem);
+    background: color-mix(in srgb, #17231b 92%, transparent);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .lightbox.is-open { opacity: 1; }
+  .lightbox[hidden] { display: none; }
+
+  .lb-figure {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.85rem;
+    min-height: 0;
+  }
+  #lb-img {
+    max-width: min(92vw, 1200px);
+    max-height: 76vh;
+    width: auto;
+    height: auto;
+    border-radius: var(--r-md);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    background: #0d140f;
+  }
+  #lb-caption {
+    color: color-mix(in srgb, #fff 82%, transparent);
+    font-size: 0.92rem;
+    text-align: center;
+    max-width: 60ch;
+  }
+
+  .lb-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    border: none;
+    border-radius: 50%;
+    background: color-mix(in srgb, #fff 12%, transparent);
+    color: #fff;
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+  .lb-btn:hover { background: color-mix(in srgb, #fff 22%, transparent); }
+  .lb-close { grid-column: 3; grid-row: 1; align-self: start; justify-self: end; }
+  .lb-prev { grid-column: 1; grid-row: 1; align-self: center; }
+  .lb-next { grid-column: 3; grid-row: 1; align-self: center; }
+  .lb-counter {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    text-align: center;
+    color: color-mix(in srgb, #fff 65%, transparent);
+    font-size: 0.85rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .lightbox :focus-visible { outline-color: #fff; }
+</style>
+
+<script>
+  type Item = { href: string; alt: string };
+
+  const lightbox = document.getElementById('lightbox');
+  if (lightbox) {
+    const imgEl = document.getElementById('lb-img') as HTMLImageElement;
+    const captionEl = document.getElementById('lb-caption') as HTMLElement;
+    const counterEl = document.getElementById('lb-counter') as HTMLElement;
+    const btnClose = lightbox.querySelector<HTMLButtonElement>('.lb-close')!;
+    const btnPrev = lightbox.querySelector<HTMLButtonElement>('.lb-prev')!;
+    const btnNext = lightbox.querySelector<HTMLButtonElement>('.lb-next')!;
+
+    const groups: Record<string, Item[]> = {};
+    document.querySelectorAll<HTMLAnchorElement>('a[data-lightbox]').forEach((link) => {
+      const name = link.dataset.lightbox!;
+      (groups[name] ||= []);
+      const thumb = link.querySelector('img');
+      const index = groups[name].length;
+      groups[name].push({ href: link.getAttribute('href') || '', alt: thumb?.alt || '' });
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        open(name, index);
+      });
+    });
+
+    // "+N" overflow tiles open the group at a given start index.
+    document.querySelectorAll<HTMLElement>('[data-more]').forEach((btn) => {
+      btn.addEventListener('click', () => open(btn.dataset.more!, parseInt(btn.dataset.start || '0', 10)));
+    });
+
+    let curGroup: string | null = null;
+    let curIndex = 0;
+    let lastFocus: HTMLElement | null = null;
+    let hideTimer: number | undefined;
+
+    const items = () => (curGroup ? groups[curGroup] : []);
+
+    const render = () => {
+      const list = items();
+      const item = list[curIndex];
+      imgEl.src = item.href;
+      imgEl.alt = item.alt;
+      captionEl.textContent = item.alt;
+      const tmpl = counterEl.dataset.template || '{i} / {n}';
+      counterEl.textContent = tmpl
+        .replace('{i}', String(curIndex + 1))
+        .replace('{n}', String(list.length));
+      // preload neighbours
+      [curIndex + 1, curIndex - 1].forEach((i) => {
+        const n = list[(i + list.length) % list.length];
+        const pre = new Image();
+        pre.src = n.href;
+      });
+    };
+
+    function open(name: string, index: number) {
+      if (!groups[name]?.length) return;
+      curGroup = name;
+      curIndex = index % groups[name].length;
+      lastFocus = document.activeElement as HTMLElement;
+      window.clearTimeout(hideTimer);
+      lightbox!.hidden = false;
+      render();
+      requestAnimationFrame(() => requestAnimationFrame(() => lightbox!.classList.add('is-open')));
+      document.documentElement.style.overflow = 'hidden';
+      document.addEventListener('keydown', onKeydown);
+      btnClose.focus();
+    }
+
+    const close = () => {
+      lightbox!.classList.remove('is-open');
+      document.documentElement.style.overflow = '';
+      document.removeEventListener('keydown', onKeydown);
+      hideTimer = window.setTimeout(() => {
+        lightbox!.hidden = true;
+        imgEl.removeAttribute('src');
+        imgEl.alt = '';
+      }, 300);
+      lastFocus?.focus?.();
+    };
+
+    const step = (delta: number) => {
+      const n = items().length;
+      curIndex = (curIndex + delta + n) % n;
+      render();
+    };
+
+    function onKeydown(e: KeyboardEvent) {
+      if (e.key === 'Escape') return close();
+      if (e.key === 'ArrowRight') return step(1);
+      if (e.key === 'ArrowLeft') return step(-1);
+      if (e.key === 'Tab') {
+        const focusable = [btnClose, btnPrev, btnNext];
+        const idx = focusable.indexOf(document.activeElement as HTMLButtonElement);
+        let next: HTMLButtonElement;
+        if (e.shiftKey) next = idx <= 0 ? focusable[focusable.length - 1] : focusable[idx - 1];
+        else next = idx === focusable.length - 1 || idx === -1 ? focusable[0] : focusable[idx + 1];
+        next.focus();
+        e.preventDefault();
+      }
+    }
+
+    btnClose.addEventListener('click', close);
+    btnPrev.addEventListener('click', () => step(-1));
+    btnNext.addEventListener('click', () => step(1));
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) close();
+    });
+
+    // Swipe on touch
+    let touchStartX: number | null = null;
+    lightbox.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'touch') touchStartX = e.clientX;
+    });
+    lightbox.addEventListener('pointerup', (e) => {
+      if (touchStartX === null || e.pointerType !== 'touch') return;
+      const delta = e.clientX - touchStartX;
+      if (Math.abs(delta) > 44) step(delta < 0 ? 1 : -1);
+      touchStartX = null;
+    });
+  }
+</script>

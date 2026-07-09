@@ -1,0 +1,102 @@
+---
+import type { Dict } from '../i18n';
+import { LOCATIONS } from '../data/site';
+import Icon from './Icon.astro';
+
+interface Props { t: Dict }
+const { t } = Astro.props;
+---
+<section id="kontakt" class="section section--sand">
+  <div class="container">
+    <div class="section-head contact-head" data-reveal>
+      <p class="eyebrow">{t.contact.eyebrow}</p>
+      <h2>{t.contact.title}</h2>
+      <p class="lead">{t.contact.lead}</p>
+    </div>
+
+    <div class="contact-grid">
+      {
+        LOCATIONS.map((loc) => {
+          const addressLine = `${loc.address.street}, ${loc.address.zip} ${loc.address.city}`;
+          return (
+            <article class="contact-card" data-reveal style={`--accent: ${loc.accent}`}>
+              <header class="contact-card__head">
+                <h3>Spielart {loc.name}</h3>
+                <p class="contact-area">{t.contact[loc.id]}</p>
+              </header>
+
+              <dl class="contact-dl">
+                <div>
+                  <dt><Icon name="map-pin" size={18} />{t.contact.address}</dt>
+                  <dd>{addressLine}</dd>
+                </div>
+                <div>
+                  <dt><Icon name="phone" size={18} />{t.contact.phone}</dt>
+                  <dd><a href={`tel:${loc.phoneHref}`}>{loc.phone}</a></dd>
+                </div>
+                <div>
+                  <dt><Icon name="mail" size={18} />{t.contact.mail}</dt>
+                  <dd><a href={`mailto:${loc.email}`}>{loc.email}</a></dd>
+                </div>
+              </dl>
+
+              <a class="btn btn--accent btn--block btn--lg" href={loc.kigaroo} target="_blank" rel="noopener noreferrer">
+                {t.contact.register}<Icon name="external-link" size={18} />
+              </a>
+              <p class="kigaroo-note">{t.contact.kigaroo}</p>
+            </article>
+          );
+        })
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact-head { max-width: 46rem; text-align: center; margin-inline: auto; }
+  .contact-head .eyebrow { justify-content: center; }
+
+  .contact-grid {
+    display: grid;
+    gap: clamp(1.5rem, 3vw, 2rem);
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 820px) { .contact-grid { grid-template-columns: repeat(2, 1fr); } }
+
+  .contact-card {
+    background: #fff;
+    border: 1px solid var(--hairline);
+    border-top: 4px solid var(--accent);
+    border-radius: var(--r-lg);
+    padding: clamp(1.6rem, 3vw, 2.25rem);
+    box-shadow: var(--shadow-sm);
+  }
+  .contact-card__head { margin-bottom: 1.4rem; }
+  .contact-card h3 { font-size: 1.4rem; }
+  .contact-area {
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--accent) 72%, var(--ink));
+    margin-top: 0.2rem;
+    font-weight: 600;
+  }
+
+  .contact-dl { display: grid; gap: 1rem; margin-bottom: 1.6rem; }
+  .contact-dl dt {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 0.2rem;
+  }
+  .contact-dl dt :global(svg) { color: var(--accent); }
+  .contact-dl dd { font-size: 1.05rem; padding-left: 1.6rem; }
+  .contact-dl a { text-decoration: underline; text-decoration-color: var(--hairline); text-underline-offset: 3px; }
+  .contact-dl a:hover { text-decoration-color: var(--accent); }
+
+  .kigaroo-note { font-size: 0.82rem; color: var(--ink-faint); margin-top: 0.7rem; text-align: center; }
+</style>

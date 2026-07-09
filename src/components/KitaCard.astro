@@ -1,0 +1,98 @@
+---
+import type { Dict } from '../i18n';
+import type { Location } from '../data/site';
+import Icon from './Icon.astro';
+import Gallery from './Gallery.astro';
+import LeafletMap from './LeafletMap.astro';
+
+interface Props {
+  loc: Location;
+  t: Dict;
+  eyebrow: string;
+  title: string;
+  paragraphs: string[];
+  pills: string[];
+  moreLabel?: string;
+}
+const { loc, t, eyebrow, title, paragraphs, pills, moreLabel } = Astro.props;
+const addressLine = `${loc.address.street}, ${loc.address.zip} ${loc.address.city}`;
+const mapLabel = loc.id === 'kaethe' ? t.a11y.mapKaethe : t.a11y.mapElsa;
+---
+<article id={loc.id} class="kita surface" data-kita={loc.id} data-reveal style={`--accent: ${loc.accent}`}>
+  <div class="kita-media">
+    <Gallery group={loc.id} images={loc.gallery} t={t} moreLabel={moreLabel} />
+  </div>
+
+  <div class="kita-body">
+    <p class="eyebrow kita-eyebrow">{eyebrow}</p>
+    <h3 class="kita-title">{title}</h3>
+
+    {paragraphs.map((p) => <p class="kita-p">{p}</p>)}
+
+    <ul class="pill-row kita-pills">
+      {pills.map((p) => <li class="pill kita-pill">{p}</li>)}
+    </ul>
+
+    <LeafletMap
+      id={`map-${loc.id}`}
+      lat={loc.lat}
+      lng={loc.lng}
+      title={`Spielart ${loc.name}`}
+      address={addressLine}
+      accent={loc.accent}
+      label={mapLabel}
+      directionsHref={loc.directions}
+      directionsLabel={t.map.route}
+    />
+
+    <div class="kita-contact">
+      <ul class="kita-lines">
+        <li><Icon name="map-pin" size={18} /><span>{addressLine}</span></li>
+        <li><Icon name="phone" size={18} /><a href={`tel:${loc.phoneHref}`}>{loc.phone}</a></li>
+        <li><Icon name="mail" size={18} /><a href={`mailto:${loc.email}`}>{loc.email}</a></li>
+      </ul>
+
+      <a class="btn btn--accent btn--block btn--lg kita-enroll" href={loc.kigaroo} target="_blank" rel="noopener noreferrer">
+        {t.contact.register}<Icon name="external-link" size={18} />
+      </a>
+      <p class="kita-kigaroo">{t.contact.kigaroo}</p>
+    </div>
+  </div>
+</article>
+
+<style>
+  .kita {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(1rem, 2.2vw, 1.5rem);
+    overflow: hidden;
+  }
+  .kita-body { padding: clamp(0.5rem, 1.5vw, 1rem) 0.25rem 0.25rem; display: flex; flex-direction: column; }
+  .kita-media { margin-bottom: 1.5rem; }
+
+  .kita-eyebrow { color: color-mix(in srgb, var(--accent) 72%, var(--ink)); }
+  .kita-eyebrow::before { background: var(--accent); opacity: 1; }
+  .kita-title { margin: 0.7rem 0 0.9rem; }
+  .kita-p { color: var(--ink-muted); }
+  .kita-p + .kita-p { margin-top: 0.8rem; }
+
+  .kita-pills { margin: 1.3rem 0 1.6rem; }
+  .kita-pill { background: color-mix(in srgb, var(--accent) 10%, #fff); border-color: color-mix(in srgb, var(--accent) 30%, transparent); }
+  .kita-pill::before {
+    content: "";
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .kita-contact { margin-top: 1.5rem; }
+  .kita-lines { display: grid; gap: 0.55rem; margin-bottom: 1.25rem; }
+  .kita-lines li { display: flex; align-items: flex-start; gap: 0.6rem; }
+  .kita-lines :global(svg) { color: var(--accent); margin-top: 0.15rem; flex: none; }
+  .kita-lines a { text-decoration: underline; text-decoration-color: var(--hairline); text-underline-offset: 3px; }
+  .kita-lines a:hover { text-decoration-color: var(--accent); }
+
+  .kita-enroll { margin-top: 0.25rem; }
+  .kita-kigaroo { font-size: 0.82rem; color: var(--ink-faint); margin-top: 0.7rem; text-align: center; }
+</style>

@@ -1,0 +1,136 @@
+---
+import type { Dict } from '../i18n';
+import { LOCATIONS, type LocationId } from '../data/site';
+import KitaCard from './KitaCard.astro';
+
+interface Props { t: Dict }
+const { t } = Astro.props;
+
+// Resolve each location's content concretely (Käthe has pill4; Elsa has "more").
+const content: Record<LocationId, {
+  eyebrow: string; title: string; paragraphs: string[]; pills: string[];
+  moreLabel?: string; switch: string;
+}> = {
+  kaethe: {
+    eyebrow: t.kaethe.eyebrow,
+    title: t.kaethe.title,
+    paragraphs: [t.kaethe.text1, t.kaethe.text2],
+    pills: [t.kaethe.pill1, t.kaethe.pill2, t.kaethe.pill3, t.kaethe.pill4],
+    switch: t.kaethe.switch,
+  },
+  elsa: {
+    eyebrow: t.elsa.eyebrow,
+    title: t.elsa.title,
+    paragraphs: [t.elsa.text1, t.elsa.text2],
+    pills: [t.elsa.pill1, t.elsa.pill2, t.elsa.pill3],
+    moreLabel: t.elsa.more,
+    switch: t.elsa.switch,
+  },
+};
+---
+<section id="kitas" class="section section--sand">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <p class="eyebrow">{t.kitas.eyebrow}</p>
+      <h2>{t.kitas.title}</h2>
+      <p class="lead">{t.kitas.intro}</p>
+    </div>
+
+    <nav class="kita-switch" aria-label={t.kitas.switchLabel}>
+      {
+        LOCATIONS.map((loc, i) => (
+          <a
+            class:list={['segment', { 'is-active': i === 0 }]}
+            data-segment={loc.id}
+            href={`#${loc.id}`}
+            style={`--accent: ${loc.accent}`}
+            aria-current={i === 0 ? 'true' : undefined}
+          >
+            <span class="segment-dot" aria-hidden="true" />
+            {content[loc.id].switch}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="kitas-grid">
+      {
+        LOCATIONS.map((loc) => (
+          <KitaCard
+            loc={loc}
+            t={t}
+            eyebrow={content[loc.id].eyebrow}
+            title={content[loc.id].title}
+            paragraphs={content[loc.id].paragraphs}
+            pills={content[loc.id].pills}
+            moreLabel={content[loc.id].moreLabel}
+          />
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .kita-switch {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.6rem;
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+  }
+  .segment {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.55rem 1.1rem;
+    border-radius: var(--r-pill);
+    border: 1px solid var(--hairline);
+    background: #fff;
+    font-weight: 600;
+    font-size: 0.92rem;
+    color: var(--ink-muted);
+    transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+  }
+  .segment-dot { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--accent); }
+  .segment:hover { color: var(--ink); box-shadow: var(--shadow-sm); }
+  .segment.is-active {
+    color: var(--ink);
+    border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+    background: color-mix(in srgb, var(--accent) 12%, #fff);
+  }
+
+  .kitas-grid {
+    display: grid;
+    gap: clamp(1.5rem, 3vw, 2.25rem);
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+  @media (min-width: 960px) {
+    .kitas-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+
+<script>
+  const segments = document.querySelectorAll<HTMLElement>('.segment[data-segment]');
+  const sections = document.querySelectorAll<HTMLElement>('[data-kita]');
+  if (segments.length && sections.length && 'IntersectionObserver' in window) {
+    const setActive = (name: string) => {
+      segments.forEach((seg) => {
+        const active = seg.dataset.segment === name;
+        seg.classList.toggle('is-active', active);
+        if (active) seg.setAttribute('aria-current', 'true');
+        else seg.removeAttribute('aria-current');
+      });
+    };
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActive((entry.target as HTMLElement).dataset.kita!);
+        });
+      },
+      { rootMargin: '-40% 0px -55% 0px' },
+    );
+    sections.forEach((sec) => io.observe(sec));
+  }
+</script>

@@ -1,0 +1,97 @@
+---
+import Base from '../layouts/Base.astro';
+import type { Dict, Lang } from '../i18n';
+import Icon from './Icon.astro';
+
+interface Props {
+  lang: Lang;
+  t: Dict;
+  title: string;
+  lead: string;
+  metaTitle: string;
+  backHome: string;
+}
+const { lang, t, title, lead, metaTitle, backHome } = Astro.props;
+const home = `/${lang}/`;
+---
+<Base lang={lang} t={t} title={metaTitle} description={lead}>
+  <header class="legal-hero">
+    <div class="container">
+      <a class="legal-back" href={home}><Icon name="chevron-left" size={18} />{backHome}</a>
+      <h1>{title}</h1>
+      <p class="lead">{lead}</p>
+    </div>
+  </header>
+
+  <section class="section legal">
+    <div class="container">
+      <div class="legal-inner">
+        <slot />
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .legal-hero {
+    padding-block: calc(var(--header-h) + clamp(1.5rem, 5vw, 3rem)) clamp(1.5rem, 4vw, 2.5rem);
+    background: var(--sand);
+    border-bottom: 1px solid var(--hairline);
+  }
+  .legal-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--moss);
+    margin-bottom: 1rem;
+  }
+  .legal-back:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .legal-hero .lead { margin-top: 0.75rem; max-width: 48ch; }
+
+  .legal-inner { max-width: 44rem; }
+  .legal-inner :global(h2) {
+    font-size: clamp(1.2rem, 1.05rem + 0.7vw, 1.5rem);
+    margin-top: 2.4rem;
+    margin-bottom: 0.6rem;
+  }
+  .legal-inner :global(h2:first-child) { margin-top: 0; }
+  .legal-inner :global(p) { color: var(--ink-muted); }
+  .legal-inner :global(p + p) { margin-top: 0.75rem; }
+  .legal-inner :global(a) { color: var(--moss); text-decoration: underline; text-underline-offset: 3px; }
+
+  /* Definition list (Impressum) */
+  .legal-inner :global(.legal-dl) { display: grid; gap: 1.4rem; }
+  .legal-inner :global(.legal-dl dt) {
+    font-size: 0.78rem;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 0.3rem;
+  }
+  .legal-inner :global(.legal-dl dd) { font-size: 1.02rem; line-height: 1.6; }
+  .legal-inner :global(.legal-dl dd span) { display: block; }
+
+  .legal-inner :global(.legal-links) { display: grid; gap: 0.4rem; margin-top: 0.8rem; }
+  .legal-inner :global(.legal-links a) {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-weight: 500;
+  }
+  .legal-inner :global(.legal-links svg) { width: 0.95em; height: 0.95em; }
+
+  .legal-inner :global(.legal-controller) {
+    padding: 1rem 1.2rem;
+    background: var(--sand);
+    border-radius: var(--r-md);
+    border: 1px solid var(--hairline);
+    color: var(--ink);
+  }
+  .legal-inner :global(.legal-updated) {
+    margin-top: 2.5rem;
+    font-size: 0.85rem;
+    color: var(--ink-faint);
+  }
+</style>

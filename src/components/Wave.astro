@@ -1,0 +1,19 @@
+---
+// Signature hand-drawn wavy underline. Stretches to the width of the word it
+// sits under (preserveAspectRatio="none"). Draws itself in on load unless the
+// visitor prefers reduced motion (handled in global.css).
+interface Props { class?: string }
+const { class: className } = Astro.props;
+---
+<svg
+  class:list={['wave', className]}
+  viewBox="0 0 300 24"
+  preserveAspectRatio="none"
+  aria-hidden="true"
+  focusable="false"
+>
+  <path
+    pathLength="1"
+    d="M3 15 C 26 5, 48 5, 70 13 S 116 22, 150 13 S 210 4, 236 13 S 282 21, 297 12"
+  />
+</svg>

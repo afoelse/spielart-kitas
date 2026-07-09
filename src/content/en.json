@@ -1,0 +1,142 @@
+{
+  "meta": {
+    "title": "Spielart – Bilingual daycare centres (German/Spanish) in Berlin",
+    "description": "Two bilingual Kitas in Berlin: Spielart Käthe in the Bötzowviertel (Prenzlauer Berg) and Spielart Elsa in a heritage-listed villa in Grunewald. German & Spanish, organic vegetarian food, ages 1–6, open 8 am–5 pm."
+  },
+  "a11y": {
+    "skip": "Skip to content",
+    "menuLabel": "Open or close menu",
+    "langLabel": "Choose language",
+    "openGallery": "View more photos in the gallery",
+    "mapKaethe": "Map: location of Kita Spielart Käthe",
+    "mapElsa": "Map: location of Kita Spielart Elsa"
+  },
+  "nav": {
+    "philosophy": "Philosophy",
+    "kitas": "Our Kitas",
+    "jobs": "Jobs",
+    "contact": "Contact"
+  },
+  "hero": {
+    "eyebrow": "Bilingual Kitas · German & Spanish · Berlin",
+    "title": "Growing up through play – in German and Spanish",
+    "titleA": "Growing up through ",
+    "titleHighlight": "play",
+    "titleB": " – in German and Spanish",
+    "text": "Spielart is two daycare centres run with a lot of heart: small, cosy Käthe in the Bötzowviertel and Elsa in a heritage-listed villa in Grunewald. We care for children aged 1 to 6 – bilingually, close to nature, and with organic vegetarian food.",
+    "badgeKaethe": "Käthe · Prenzlauer Berg",
+    "badgeElsa": "Elsa · Grunewald",
+    "cta": "Book a get-to-know visit",
+    "cta2": "Our philosophy"
+  },
+  "philosophy": {
+    "eyebrow": "Our philosophy",
+    "title": "With a lot of heart – and two languages",
+    "lead": "At Spielart, children grow up with two languages as a matter of course. Our days are warm and dependable – we want parents to drop off their child every morning with peace of mind, knowing they feel at home here.",
+    "p1t": "Native-speaker principle",
+    "p1": "Each of our educators consistently speaks their native language with the children – German or Spanish. That way, children immerse themselves in both languages through play, without pressure and without vocabulary drills.",
+    "p2t": "Outdoors in (almost) any weather",
+    "p2": "We are out and about almost every day, making the most of every season – in the garden, around the neighbourhood and in the countryside. Getting muddy is positively encouraged.",
+    "p3t": "Berlin education programme",
+    "p3": "We follow the Berlin education programme (Berliner Bildungsprogramm) and attentively accompany each child's development. Just as important to us: our teams are made up of warm, kind people."
+  },
+  "facts": {
+    "title": "Spielart at a glance",
+    "f1t": "Two languages",
+    "f1": "German & Spanish throughout the day – following the native-speaker principle.",
+    "f2t": "8 am – 5 pm",
+    "f2": "Reliable opening hours, Monday to Friday.",
+    "f3t": "Organic & vegetarian",
+    "f3": "Freshly cooked organic vegetarian food – every day.",
+    "f4t": "Ages 1–6",
+    "f4": "Mixed-age groups from nursery to preschool age."
+  },
+  "kitas": {
+    "eyebrow": "Our Kitas",
+    "title": "Two locations, one home",
+    "intro": "The places couldn't be more different, the spirit is the same: both houses offer lovingly designed rooms, a bilingual team and plenty of space to explore.",
+    "switchLabel": "Choose location"
+  },
+  "kaethe": {
+    "switch": "Käthe · Prenzlauer Berg",
+    "eyebrow": "Bötzowviertel · Prenzlauer Berg",
+    "title": "Spielart Käthe",
+    "text1": "Our beautiful little Kita in the Bötzowviertel: lovingly designed, with its own outdoor playground and a proper mud kitchen. Everyone knows everyone here – cosy, family-like, right in the neighbourhood.",
+    "text2": "Since 2020, our bilingual team of six educators and one trainee has been caring for 30 children.",
+    "pill1": "30 children",
+    "pill2": "6 educators + 1 trainee",
+    "pill3": "Since 2020",
+    "pill4": "Outdoor mud kitchen"
+  },
+  "elsa": {
+    "switch": "Elsa · Grunewald",
+    "eyebrow": "Grunewald",
+    "title": "Spielart Elsa",
+    "text1": "In Grunewald, our Kita Elsa is at home in the heritage-listed Elsa Brändström House. We spent over a year restoring the villa with love and care: herringbone parquet, elegant double doors and warm clay walls give the rooms their special character.",
+    "text2": "On top of that there is a huge private garden where the children can play, explore and enjoy nature to their heart's content.",
+    "pill1": "Heritage-listed villa",
+    "pill2": "Large private garden",
+    "pill3": "Clay walls & parquet",
+    "more": "+3 photos"
+  },
+  "placeholder": {
+    "soon": "More photos coming soon"
+  },
+  "map": {
+    "route": "Get directions"
+  },
+  "jobs": {
+    "eyebrow": "Join us",
+    "title": "Jobs",
+    "j1t": "Educator (m/f/d)",
+    "j1": "We are looking for educators for our teams in Prenzlauer Berg and Grunewald who are excited about everyday life in a bilingual Kita – in German, Spanish or both.",
+    "j1cta": "Apply now",
+    "j2t": "Internship & training",
+    "j2": "Would you like to get a taste of our work or complete your training with us? Internship applications are welcome at any time, at all our locations.",
+    "j2cta": "Send an enquiry",
+    "note": "Please send all applications by e-mail to"
+  },
+  "contact": {
+    "eyebrow": "Contact & enrolment",
+    "title": "Come and meet us!",
+    "lead": "We love showing you around in person. Write to us or give us a call – we will get back to you quickly.",
+    "kaethe": "Käthe · Prenzlauer Berg",
+    "elsa": "Elsa · Grunewald",
+    "phone": "Phone",
+    "mail": "E-mail",
+    "address": "Address",
+    "register": "Enrol online",
+    "kigaroo": "Enrolment requests are handled via our registration portal Kigaroo (external link)."
+  },
+  "lightbox": {
+    "label": "Image gallery",
+    "close": "Close gallery",
+    "prev": "Previous image",
+    "next": "Next image",
+    "counter": "Image {i} of {n}"
+  },
+  "footer": {
+    "tagline": "Two bilingual Kitas in Berlin – with a lot of heart.",
+    "menu": "Quick links",
+    "locations": "Locations",
+    "imprint": "Legal notice",
+    "privacy": "Privacy policy",
+    "legal": "Spielart Berlin gGmbH · Spielart Grün gGmbH"
+  },
+  "alt": {
+    "logo": "Spielart – bilingual Kitas in Berlin",
+    "heroGarten": "Garden of Kita Käthe with a wooden climbing tower, slide and large sand area",
+    "kraene": "Three wooden toy cranes by the window of Kita Käthe",
+    "kaetheAtelier": "Atelier of Kita Käthe with shelves full of craft materials and a children's table",
+    "kaetheSpielecke": "Play corner of Kita Käthe with a play kitchen and a small table",
+    "elsaVilla": "Heritage-listed villa of Kita Elsa in Grunewald with columns and a pink façade",
+    "elsaGarten": "Large garden of Kita Elsa with a sand play area in front of the villa",
+    "elsaSpielzimmer": "Playroom of Kita Elsa with herringbone parquet, clay walls and arched windows",
+    "elsaSaal": "Bright hall of Kita Elsa with children's tables and tall windows",
+    "elsaBogenzimmer": "Room with an arched passage and play shelves at Kita Elsa",
+    "elsaTurnraum": "Movement room of Kita Elsa with a climbing arch, balance board and mirror",
+    "elsaAtelier": "Atelier of Kita Elsa with blue cabinets and a large craft table",
+    "elsaPodest": "Play platform with a round rug and double doors at Kita Elsa",
+    "elsaKuschelnest": "Built-in cosy loft with a net and lots of cushions at Kita Elsa"
+  }
+}

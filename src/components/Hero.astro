@@ -1,0 +1,213 @@
+---
+import type { Dict, Lang } from '../i18n';
+import { HERO_COLLAGE, srcset, defaultSrc, LOCATIONS } from '../data/site';
+import Icon, { type IconName } from './Icon.astro';
+import Wave from './Wave.astro';
+
+interface Props { lang: Lang; t: Dict }
+const { lang, t } = Astro.props;
+const home = `/${lang}/`;
+
+const kaethe = LOCATIONS.find((l) => l.id === 'kaethe')!;
+const elsa = LOCATIONS.find((l) => l.id === 'elsa')!;
+
+// Compact "attributes" pills shown directly under the hero.
+const heroFacts: { icon: IconName; label: string }[] = [
+  { icon: 'languages', label: t.facts.f1t },
+  { icon: 'clock', label: t.facts.f2t },
+  { icon: 'leaf', label: t.facts.f3t },
+  { icon: 'baby', label: t.facts.f4t },
+];
+---
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow">{t.hero.eyebrow}</p>
+      <h1 class="hero-title">
+        {t.hero.titleA}<span class="u-highlight">{t.hero.titleHighlight}<Wave /></span>{t.hero.titleB}
+      </h1>
+      <p class="lead hero-lead">{t.hero.text}</p>
+
+      <div class="hero-cta">
+        <a class="btn btn--primary btn--lg" href={`${home}#kitas`}>
+          {t.hero.cta}<Icon name="arrow-right" />
+        </a>
+        <a class="btn btn--outline btn--lg" href={`${home}#philosophie`}>
+          {t.hero.cta2}
+        </a>
+      </div>
+
+      <div class="hero-badges" role="list">
+        <a class="hero-badge" href={`${home}#kaethe`} role="listitem" style="--dot: var(--ochre)">
+          <span class="hero-badge__dot" aria-hidden="true"></span>{t.hero.badgeKaethe}
+        </a>
+        <a class="hero-badge" href={`${home}#elsa`} role="listitem" style="--dot: var(--rose)">
+          <span class="hero-badge__dot" aria-hidden="true"></span>{t.hero.badgeElsa}
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-media">
+      <div class="hero-collage">
+        <figure class="hc hc--back">
+          <img
+            src={defaultSrc(HERO_COLLAGE.back)}
+            srcset={srcset(HERO_COLLAGE.back)}
+            sizes="(min-width: 900px) 24vw, 52vw"
+            width="640"
+            height="853"
+            alt={t.alt[HERO_COLLAGE.back.altKey]}
+            decoding="async"
+          />
+          <figcaption class="hc-tag" style="--dot: var(--rose)">
+            <span class="hc-dot" aria-hidden="true"></span>{elsa.name}
+          </figcaption>
+        </figure>
+        <figure class="hc hc--front">
+          <img
+            src={defaultSrc(HERO_COLLAGE.front)}
+            srcset={srcset(HERO_COLLAGE.front)}
+            sizes="(min-width: 900px) 30vw, 68vw"
+            width="1150"
+            height="862"
+            alt={t.alt[HERO_COLLAGE.front.altKey]}
+            fetchpriority="high"
+            decoding="async"
+          />
+          <figcaption class="hc-tag" style="--dot: var(--ochre)">
+            <span class="hc-dot" aria-hidden="true"></span>{kaethe.name}
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <ul class="hero-facts" aria-label={t.facts.title}>
+      {heroFacts.map((f) => (
+        <li class="pill hero-fact"><Icon name={f.icon} size={16} />{f.label}</li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding-block: calc(var(--header-h) + clamp(1.5rem, 5vw, 3.5rem)) clamp(3rem, 7vw, 5.5rem);
+  }
+  .hero-inner {
+    display: grid;
+    gap: clamp(2rem, 5vw, 3.5rem);
+    align-items: center;
+  }
+  @media (min-width: 900px) {
+    .hero-inner { grid-template-columns: 1.05fr 0.95fr; }
+  }
+
+  .hero-title { margin: 1.1rem 0 1.35rem; }
+  .u-highlight { color: var(--moss); }
+
+  .hero-lead { max-width: 40ch; }
+
+  .hero-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    margin-top: 1.9rem;
+  }
+
+  .hero-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    margin-top: 1.6rem;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.5rem 0.95rem;
+    border-radius: var(--r-pill);
+    background: var(--sand);
+    border: 1px solid var(--hairline);
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease), border-color 0.2s ease;
+  }
+  .hero-badge:hover { transform: translateY(-2px); box-shadow: var(--shadow-sm); border-color: color-mix(in srgb, var(--dot) 55%, var(--hairline)); }
+  .hero-badge__dot { width: 0.62rem; height: 0.62rem; border-radius: 50%; background: var(--dot); }
+
+  /* ---- Two-image collage (mobile-first) ---- */
+  .hero-media { position: relative; }
+  .hero-collage {
+    position: relative;
+    width: 100%;
+    max-width: 25rem;
+    margin-inline: auto;
+    aspect-ratio: 1 / 1.1;
+  }
+  .hc {
+    position: absolute;
+    margin: 0;
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+  }
+  .hc img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* Back = Elsa villa (portrait, top-right). Front = Käthe garden (landscape,
+     bottom-left) sits on top with a small overlap; the ring separates them. */
+  .hc--back {
+    top: 0;
+    right: 0;
+    width: 60%;
+    aspect-ratio: 3 / 4;
+  }
+  .hc--front {
+    bottom: 0;
+    left: 0;
+    width: 70%;
+    aspect-ratio: 4 / 3;
+    z-index: 2;
+    border: 5px solid var(--bg);
+  }
+
+  .hc-tag {
+    position: absolute;
+    left: 0.55rem;
+    bottom: 0.55rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.3rem 0.62rem;
+    border-radius: var(--r-pill);
+    background: color-mix(in srgb, var(--bg) 85%, transparent);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--ink);
+    box-shadow: var(--shadow-sm);
+  }
+  .hc--back .hc-tag { bottom: auto; top: 0.55rem; }
+  .hc-dot { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--dot); flex: none; }
+
+  @media (min-width: 900px) {
+    .hero-collage { max-width: none; aspect-ratio: 1 / 0.94; }
+  }
+
+  /* ---- Attribute pills directly under the hero ---- */
+  .hero-facts {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.55rem;
+    margin-top: clamp(2.25rem, 6vw, 3.25rem);
+    padding-top: clamp(1.6rem, 4vw, 2.1rem);
+    border-top: 1px solid var(--hairline);
+  }
+  .hero-fact { font-weight: 600; }
+  @media (min-width: 900px) {
+    .hero-facts { justify-content: flex-start; }
+  }
+</style>

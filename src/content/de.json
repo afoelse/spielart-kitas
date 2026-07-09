@@ -1,0 +1,142 @@
+{
+  "meta": {
+    "title": "Spielart – Bilinguale Kitas (Deutsch/Spanisch) in Prenzlauer Berg & Grunewald",
+    "description": "Zwei bilinguale Kitas in Berlin: Spielart Käthe im Bötzowviertel (Prenzlauer Berg) und Spielart Elsa in einer denkmalgeschützten Villa in Grunewald. Deutsch & Spanisch, vegetarisches Bio-Essen, 1–6 Jahre, 8–17 Uhr."
+  },
+  "a11y": {
+    "skip": "Zum Inhalt springen",
+    "menuLabel": "Menü öffnen oder schließen",
+    "langLabel": "Sprache wählen",
+    "openGallery": "Weitere Fotos in der Galerie öffnen",
+    "mapKaethe": "Karte: Lage der Kita Spielart Käthe",
+    "mapElsa": "Karte: Lage der Kita Spielart Elsa"
+  },
+  "nav": {
+    "philosophy": "Philosophie",
+    "kitas": "Unsere Kitas",
+    "jobs": "Stellenangebote",
+    "contact": "Kontakt"
+  },
+  "hero": {
+    "eyebrow": "Bilinguale Kitas · Deutsch & Spanisch · Berlin",
+    "title": "Spielend groß werden – auf Deutsch und Spanisch",
+    "titleA": "",
+    "titleHighlight": "Spielend",
+    "titleB": " groß werden – auf Deutsch und Spanisch",
+    "text": "Spielart, das sind zwei Kitas mit viel Herz: die kleine, gemütliche Käthe im Bötzowviertel und die Elsa in einer denkmalgeschützten Villa im Grunewald. Wir begleiten Kinder von 1 bis 6 Jahren – zweisprachig, naturnah und mit vegetarischem Bio-Essen.",
+    "badgeKaethe": "Käthe · Prenzlauer Berg",
+    "badgeElsa": "Elsa · Grunewald",
+    "cta": "Kennenlerntermin vereinbaren",
+    "cta2": "Unsere Philosophie"
+  },
+  "philosophy": {
+    "eyebrow": "Unsere Philosophie",
+    "title": "Mit viel Herz – und in zwei Sprachen",
+    "lead": "Bei Spielart wachsen Kinder ganz selbstverständlich in zwei Sprachen auf. Unser Alltag ist herzlich und verlässlich – wir möchten, dass Eltern jeden Morgen mit einem guten Gefühl ihr Kind bei uns abgeben, in dem Wissen, dass es sich wohlfühlt.",
+    "p1t": "Muttersprachenprinzip",
+    "p1": "Unsere Erzieher:innen sprechen mit den Kindern konsequent ihre Muttersprache – Deutsch oder Spanisch. So tauchen die Kinder spielerisch in beide Sprachen ein, ohne Druck und ohne Vokabelheft.",
+    "p2t": "Natur bei fast jedem Wetter",
+    "p2": "Wir sind fast täglich draußen unterwegs und holen aus jeder Jahreszeit das Beste heraus – im Garten, im Kiez und im Grünen. Matschen ist ausdrücklich erwünscht.",
+    "p3t": "Berliner Bildungsprogramm",
+    "p3": "Wir orientieren uns am Berliner Bildungsprogramm und begleiten jedes Kind aufmerksam in seiner Entwicklung. Genauso wichtig ist uns, dass in unseren Teams herzliche, sympathische Menschen arbeiten."
+  },
+  "facts": {
+    "title": "Spielart auf einen Blick",
+    "f1t": "Zwei Sprachen",
+    "f1": "Deutsch & Spanisch im ganzen Kita-Alltag – nach dem Muttersprachenprinzip.",
+    "f2t": "8–17 Uhr",
+    "f2": "Verlässliche Öffnungszeiten von Montag bis Freitag.",
+    "f3t": "Bio & vegetarisch",
+    "f3": "Frisch gekochtes, vegetarisches Bio-Essen – jeden Tag.",
+    "f4t": "1–6 Jahre",
+    "f4": "Altersgemischte Gruppen vom Krippen- bis zum Vorschulalter."
+  },
+  "kitas": {
+    "eyebrow": "Unsere Kitas",
+    "title": "Zwei Standorte, ein Zuhause",
+    "intro": "So unterschiedlich die Orte, so gleich der Geist: In beiden Häusern warten liebevoll gestaltete Räume, ein zweisprachiges Team und viel Platz zum Entdecken.",
+    "switchLabel": "Standort wählen"
+  },
+  "kaethe": {
+    "switch": "Käthe · Prenzlauer Berg",
+    "eyebrow": "Bötzowviertel · Prenzlauer Berg",
+    "title": "Spielart Käthe",
+    "text1": "Unsere wunderschöne kleine Kita im Bötzowviertel: liebevoll gestaltet, mit eigenem Spielplatz im Freien und einer richtigen Matschküche. Hier kennt jede:r jede:n – gemütlich, familiär, mitten im Kiez.",
+    "text2": "Seit 2020 betreut unser bilinguales Team aus sechs Erzieher:innen und einer Auszubildenden insgesamt 30 Kinder.",
+    "pill1": "30 Kinder",
+    "pill2": "6 Erzieher:innen + 1 Azubi",
+    "pill3": "Seit 2020",
+    "pill4": "Matschküche im Freien"
+  },
+  "elsa": {
+    "switch": "Elsa · Grunewald",
+    "eyebrow": "Grunewald",
+    "title": "Spielart Elsa",
+    "text1": "Im Grunewald, im denkmalgeschützten Elsa-Brändström-Haus, hat unsere Kita Elsa ihr Zuhause. Die Villa haben wir über ein Jahr lang mit viel Liebe und Sorgfalt saniert: Fischgrätparkett, elegante Flügeltüren und warme Lehmwände geben den Räumen ihren besonderen Charakter.",
+    "text2": "Dazu kommt ein riesiger eigener Garten, in dem die Kinder nach Herzenslust spielen, entdecken und die Natur genießen können.",
+    "pill1": "Denkmalgeschützte Villa",
+    "pill2": "Großer eigener Garten",
+    "pill3": "Lehmwände & Parkett",
+    "more": "+3 Fotos"
+  },
+  "placeholder": {
+    "soon": "Mehr Fotos folgen bald"
+  },
+  "map": {
+    "route": "Route planen"
+  },
+  "jobs": {
+    "eyebrow": "Mitarbeiten",
+    "title": "Stellenangebote",
+    "j1t": "Erzieher:in (m/w/d)",
+    "j1": "Für unsere Teams in Prenzlauer Berg und Grunewald suchen wir Erzieher:innen, die Lust auf einen zweisprachigen Kita-Alltag haben – auf Deutsch, auf Spanisch oder in beiden Sprachen.",
+    "j1cta": "Jetzt bewerben",
+    "j2t": "Praktikum & Ausbildung",
+    "j2": "Du möchtest bei uns reinschnuppern oder deine Ausbildung bei uns machen? Bewerbungen für Praktika sind in allen Einrichtungen jederzeit willkommen.",
+    "j2cta": "Anfrage senden",
+    "note": "Alle Bewerbungen bitte per E-Mail an"
+  },
+  "contact": {
+    "eyebrow": "Kontakt & Anmeldung",
+    "title": "Lernt uns kennen!",
+    "lead": "Am liebsten zeigen wir euch unsere Räume persönlich. Schreibt uns oder ruft an – wir melden uns schnell zurück.",
+    "kaethe": "Käthe · Prenzlauer Berg",
+    "elsa": "Elsa · Grunewald",
+    "phone": "Telefon",
+    "mail": "E-Mail",
+    "address": "Adresse",
+    "register": "Online anmelden",
+    "kigaroo": "Die Platzanfrage läuft über unser Anmeldeportal Kigaroo (externer Link)."
+  },
+  "lightbox": {
+    "label": "Bildergalerie",
+    "close": "Galerie schließen",
+    "prev": "Vorheriges Bild",
+    "next": "Nächstes Bild",
+    "counter": "Bild {i} von {n}"
+  },
+  "footer": {
+    "tagline": "Zwei bilinguale Kitas in Berlin – mit viel Herz.",
+    "menu": "Schnellmenü",
+    "locations": "Standorte",
+    "imprint": "Impressum",
+    "privacy": "Datenschutz",
+    "legal": "Spielart Berlin gGmbH · Spielart Grün gGmbH"
+  },
+  "alt": {
+    "logo": "Spielart – bilinguale Kitas in Berlin",
+    "heroGarten": "Garten der Kita Käthe mit Holz-Kletterturm, Rutsche und großer Sandfläche",
+    "kraene": "Drei Holzspielzeug-Kräne am Fenster der Kita Käthe",
+    "kaetheAtelier": "Atelier der Kita Käthe mit Regalen voller Bastelmaterial und einem Kindertisch",
+    "kaetheSpielecke": "Spielecke der Kita Käthe mit Kinderküche und kleinem Tisch",
+    "elsaVilla": "Denkmalgeschützte Villa der Kita Elsa in Grunewald mit Säulen und rosa Fassade",
+    "elsaGarten": "Großer Garten der Kita Elsa mit Sandspielfläche vor der Villa",
+    "elsaSpielzimmer": "Spielzimmer der Kita Elsa mit Fischgrätparkett, Lehmwänden und Rundbogenfenstern",
+    "elsaSaal": "Heller Saal der Kita Elsa mit Kindertischen und hohen Fenstern",
+    "elsaBogenzimmer": "Raum mit Rundbogen-Durchgang und Spielregalen in der Kita Elsa",
+    "elsaTurnraum": "Bewegungsraum der Kita Elsa mit Kletterbogen, Balancierbrett und Spiegel",
+    "elsaAtelier": "Atelier der Kita Elsa mit blauen Schränken und großem Basteltisch",
+    "elsaPodest": "Spielpodest mit rundem Teppich und Flügeltüren in der Kita Elsa",
+    "elsaKuschelnest": "Eingebaute Kuschel-Ebene mit Netz und vielen Kissen in der Kita Elsa"
+  }
+}
