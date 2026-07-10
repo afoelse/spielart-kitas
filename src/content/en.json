@@ -55,7 +55,9 @@
     "eyebrow": "Our Kitas",
     "title": "Two locations, one home",
     "intro": "The places couldn't be more different, the spirit is the same: both houses offer lovingly designed rooms, a bilingual team and plenty of space to explore.",
-    "switchLabel": "Choose location"
+    "switchLabel": "Choose location",
+    "moreLabel": "More about",
+    "lessLabel": "Show less"
   },
   "kaethe": {
     "switch": "Käthe · Prenzlauer Berg",
@@ -76,8 +78,10 @@
     "text2": "On top of that there is a huge private garden where the children can play, explore and enjoy nature to their heart's content.",
     "pill1": "Heritage-listed villa",
     "pill2": "Large private garden",
-    "pill3": "Clay walls & parquet",
-    "more": "+3 photos"
+    "pill3": "Clay walls & parquet"
+  },
+  "gallery": {
+    "morePhotos": "photos"
   },
   "placeholder": {
     "soon": "More photos coming soon"
@@ -98,13 +102,6 @@
   },
   "contact": {
     "eyebrow": "Contact & enrolment",
-    "title": "Come and meet us!",
-    "lead": "We love showing you around in person. Write to us or give us a call – we will get back to you quickly.",
-    "kaethe": "Käthe · Prenzlauer Berg",
-    "elsa": "Elsa · Grunewald",
-    "phone": "Phone",
-    "mail": "E-mail",
-    "address": "Address",
     "register": "Enrol online",
     "kigaroo": "Enrolment requests are handled via our registration portal Kigaroo (external link)."
   },

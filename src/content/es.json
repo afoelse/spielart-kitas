@@ -55,7 +55,9 @@
     "eyebrow": "Nuestras Kitas",
     "title": "Dos lugares, un mismo hogar",
     "intro": "Lugares muy distintos, un mismo espíritu: en ambas casas os esperan espacios cuidados con cariño, un equipo bilingüe y mucho sitio para descubrir.",
-    "switchLabel": "Elegir centro"
+    "switchLabel": "Elegir centro",
+    "moreLabel": "Más sobre",
+    "lessLabel": "Mostrar menos"
   },
   "kaethe": {
     "switch": "Käthe · Prenzlauer Berg",
@@ -76,8 +78,10 @@
     "text2": "A ello se suma un enorme jardín propio, donde los niños pueden jugar, explorar y disfrutar de la naturaleza a sus anchas.",
     "pill1": "Villa protegida",
     "pill2": "Gran jardín propio",
-    "pill3": "Paredes de arcilla y parqué",
-    "more": "+3 fotos"
+    "pill3": "Paredes de arcilla y parqué"
+  },
+  "gallery": {
+    "morePhotos": "fotos"
   },
   "placeholder": {
     "soon": "Pronto habrá más fotos"
@@ -98,13 +102,6 @@
   },
   "contact": {
     "eyebrow": "Contacto e inscripción",
-    "title": "¡Ven a conocernos!",
-    "lead": "Lo que más nos gusta es enseñaros nuestros espacios en persona. Escríbenos o llámanos – te contestaremos pronto.",
-    "kaethe": "Käthe · Prenzlauer Berg",
-    "elsa": "Elsa · Grunewald",
-    "phone": "Teléfono",
-    "mail": "Correo",
-    "address": "Dirección",
     "register": "Inscripción online",
     "kigaroo": "La solicitud de plaza se gestiona a través de nuestro portal de inscripción Kigaroo (enlace externo)."
   },

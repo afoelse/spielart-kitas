@@ -6,12 +6,14 @@ interface Props {
   group: string;
   images: GalleryImage[];
   t: Dict;
-  /** Max thumbnails shown before collapsing the rest behind a "+N" tile. */
+  /** Max thumbnails shown before collapsing the rest behind a "+N" tile. Fixed
+   *  across locations so every gallery renders the same grid shape (one lead
+   *  photo + one row of thumbnails), regardless of how many photos exist. */
   maxThumbs?: number;
-  /** Localized overflow label, e.g. "+3 Fotos". */
+  /** Localized noun for the overflow tile, e.g. "Fotos" → "+5 Fotos". */
   moreLabel?: string;
 }
-const { group, images, t, maxThumbs = 5, moreLabel } = Astro.props;
+const { group, images, t, maxThumbs = 3, moreLabel } = Astro.props;
 
 const full = (img: GalleryImage) => `/img/${img.base}-${img.widths[img.widths.length - 1]}.webp`;
 const small = (img: GalleryImage) => `/img/${img.base}-${img.widths[0]}.webp`;
@@ -19,7 +21,7 @@ const small = (img: GalleryImage) => `/img/${img.base}-${img.widths[0]}.webp`;
 const [lead, ...thumbs] = images;
 const hiddenCount = Math.max(0, thumbs.length - maxThumbs);
 const hasOverflow = hiddenCount > 0;
-const overflowLabel = moreLabel ?? `+${hiddenCount}`;
+const overflowLabel = moreLabel ? `+${hiddenCount} ${moreLabel}` : `+${hiddenCount}`;
 ---
 <div class="gallery">
   <a class="g-lead" href={full(lead)} data-lightbox={group}>

@@ -306,4 +306,5 @@ p { text-wrap: pretty; }
   .js [data-reveal] { opacity: 1 !important; transform: none !important; }
   .js .u-highlight .wave path { stroke-dashoffset: 0 !important; animation: none !important; }
   .btn:hover { transform: none; }
+  .kita-details-inner { transition: none !important; }
 }

@@ -55,7 +55,9 @@
     "eyebrow": "Unsere Kitas",
     "title": "Zwei Standorte, ein Zuhause",
     "intro": "So unterschiedlich die Orte, so gleich der Geist: In beiden Häusern warten liebevoll gestaltete Räume, ein zweisprachiges Team und viel Platz zum Entdecken.",
-    "switchLabel": "Standort wählen"
+    "switchLabel": "Standort wählen",
+    "moreLabel": "Mehr über",
+    "lessLabel": "Weniger anzeigen"
   },
   "kaethe": {
     "switch": "Käthe · Prenzlauer Berg",
@@ -76,8 +78,10 @@
     "text2": "Dazu kommt ein riesiger eigener Garten, in dem die Kinder nach Herzenslust spielen, entdecken und die Natur genießen können.",
     "pill1": "Denkmalgeschützte Villa",
     "pill2": "Großer eigener Garten",
-    "pill3": "Lehmwände & Parkett",
-    "more": "+3 Fotos"
+    "pill3": "Lehmwände & Parkett"
+  },
+  "gallery": {
+    "morePhotos": "Fotos"
   },
   "placeholder": {
     "soon": "Mehr Fotos folgen bald"
@@ -98,13 +102,6 @@
   },
   "contact": {
     "eyebrow": "Kontakt & Anmeldung",
-    "title": "Lernt uns kennen!",
-    "lead": "Am liebsten zeigen wir euch unsere Räume persönlich. Schreibt uns oder ruft an – wir melden uns schnell zurück.",
-    "kaethe": "Käthe · Prenzlauer Berg",
-    "elsa": "Elsa · Grunewald",
-    "phone": "Telefon",
-    "mail": "E-Mail",
-    "address": "Adresse",
     "register": "Online anmelden",
     "kigaroo": "Die Platzanfrage läuft über unser Anmeldeportal Kigaroo (externer Link)."
   },
