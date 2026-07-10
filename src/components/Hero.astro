@@ -1,7 +1,7 @@
 ---
 import type { Dict, Lang } from '../i18n';
 import { HERO_COLLAGE, srcset, defaultSrc, LOCATIONS } from '../data/site';
-import Icon, { type IconName } from './Icon.astro';
+import Icon from './Icon.astro';
 import Wave from './Wave.astro';
 
 interface Props { lang: Lang; t: Dict }
@@ -10,14 +10,6 @@ const home = `/${lang}/`;
 
 const kaethe = LOCATIONS.find((l) => l.id === 'kaethe')!;
 const elsa = LOCATIONS.find((l) => l.id === 'elsa')!;
-
-// Compact "attributes" pills shown directly under the hero.
-const heroFacts: { icon: IconName; label: string }[] = [
-  { icon: 'languages', label: t.facts.f1t },
-  { icon: 'clock', label: t.facts.f2t },
-  { icon: 'leaf', label: t.facts.f3t },
-  { icon: 'baby', label: t.facts.f4t },
-];
 ---
 <section class="hero">
   <div class="container hero-inner">
@@ -80,14 +72,6 @@ const heroFacts: { icon: IconName; label: string }[] = [
         </figure>
       </div>
     </div>
-  </div>
-
-  <div class="container">
-    <ul class="hero-facts" aria-label={t.facts.title}>
-      {heroFacts.map((f) => (
-        <li class="pill hero-fact"><Icon name={f.icon} size={16} />{f.label}</li>
-      ))}
-    </ul>
   </div>
 </section>
 
@@ -194,20 +178,5 @@ const heroFacts: { icon: IconName; label: string }[] = [
 
   @media (min-width: 900px) {
     .hero-collage { max-width: none; aspect-ratio: 1 / 0.94; }
-  }
-
-  /* ---- Attribute pills directly under the hero ---- */
-  .hero-facts {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.55rem;
-    margin-top: clamp(2.25rem, 6vw, 3.25rem);
-    padding-top: clamp(1.6rem, 4vw, 2.1rem);
-    border-top: 1px solid var(--hairline);
-  }
-  .hero-fact { font-weight: 600; }
-  @media (min-width: 900px) {
-    .hero-facts { justify-content: flex-start; }
   }
 </style>
