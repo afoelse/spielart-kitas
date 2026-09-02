@@ -10,10 +10,17 @@ interface Props {
   title: string;
   paragraphs: string[];
   pills: string[];
+  flip?: boolean;
 }
-const { loc, t, eyebrow, title, paragraphs, pills } = Astro.props;
+const { loc, t, eyebrow, title, paragraphs, pills, flip = false } = Astro.props;
 ---
-<article id={loc.id} class="kita surface" data-kita={loc.id} data-reveal style={`--accent: ${loc.accent}`}>
+<article
+  id={loc.id}
+  class:list={['kita', 'surface', { 'kita--flip': flip }]}
+  data-kita={loc.id}
+  data-reveal
+  style={`--accent: ${loc.accent}`}
+>
   <div class="kita-media">
     <Gallery group={loc.id} images={loc.gallery} t={t} moreLabel={t.gallery.morePhotos} />
   </div>
@@ -37,8 +44,21 @@ const { loc, t, eyebrow, title, paragraphs, pills } = Astro.props;
     padding: clamp(1rem, 2.2vw, 1.5rem);
     overflow: hidden;
   }
-  .kita-body { padding: clamp(0.5rem, 1.5vw, 1rem) 0.25rem 0.25rem; display: flex; flex-direction: column; }
+  .kita-body { padding: clamp(0.5rem, 1.5vw, 1rem) 0.25rem 0.25rem; display: flex; flex-direction: column; justify-content: center; }
   .kita-media { margin-bottom: 1.5rem; }
+
+  @media (min-width: 800px) {
+    .kita {
+      flex-direction: row;
+      align-items: center;
+      gap: clamp(1.75rem, 4vw, 3rem);
+    }
+    .kita--flip { flex-direction: row-reverse; }
+    .kita-media,
+    .kita-body { flex: 1 1 50%; min-width: 0; }
+    .kita-media { margin-bottom: 0; }
+    .kita-body { padding: 0.25rem; }
+  }
 
   .kita-eyebrow { color: color-mix(in srgb, var(--accent) 72%, var(--ink)); }
   .kita-eyebrow::before { background: var(--accent); opacity: 1; }

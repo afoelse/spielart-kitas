@@ -34,7 +34,7 @@ const content: Record<LocationId, {
 
     <div class="kitas-grid">
       {
-        LOCATIONS.map((loc) => (
+        LOCATIONS.map((loc, i) => (
           <KitaCard
             loc={loc}
             t={t}
@@ -42,6 +42,7 @@ const content: Record<LocationId, {
             title={content[loc.id].title}
             paragraphs={content[loc.id].paragraphs}
             pills={content[loc.id].pills}
+            flip={i % 2 === 1}
           />
         ))
       }
