@@ -6,6 +6,7 @@ import Philosophy from '../../components/Philosophy.astro';
 import Facts from '../../components/Facts.astro';
 import Kitas from '../../components/Kitas.astro';
 import Jobs from '../../components/Jobs.astro';
+import Contact from '../../components/Contact.astro';
 
 export function getStaticPaths() {
   return LANGS.map((lang) => ({ params: { lang } }));
@@ -20,4 +21,5 @@ const t = getDict(lang);
   <Facts t={t} />
   <Kitas t={t} />
   <Jobs t={t} />
+  <Contact t={t} />
 </Base>

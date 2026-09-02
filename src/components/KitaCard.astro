@@ -1,9 +1,7 @@
 ---
 import type { Dict } from '../i18n';
 import type { Location } from '../data/site';
-import Icon from './Icon.astro';
 import Gallery from './Gallery.astro';
-import LeafletMap from './LeafletMap.astro';
 
 interface Props {
   loc: Location;
@@ -14,8 +12,6 @@ interface Props {
   pills: string[];
 }
 const { loc, t, eyebrow, title, paragraphs, pills } = Astro.props;
-const addressLine = `${loc.address.street}, ${loc.address.zip} ${loc.address.city}`;
-const mapLabel = loc.id === 'kaethe' ? t.a11y.mapKaethe : t.a11y.mapElsa;
 ---
 <article id={loc.id} class="kita surface" data-kita={loc.id} data-reveal style={`--accent: ${loc.accent}`}>
   <div class="kita-media">
@@ -26,50 +22,11 @@ const mapLabel = loc.id === 'kaethe' ? t.a11y.mapKaethe : t.a11y.mapElsa;
     <p class="eyebrow kita-eyebrow">{eyebrow}</p>
     <h3 class="kita-title">{title}</h3>
 
-    <p class="kita-p">{paragraphs[0]}</p>
+    {paragraphs.map((p) => <p class="kita-p">{p}</p>)}
 
     <ul class="pill-row kita-pills">
       {pills.map((p) => <li class="pill kita-pill">{p}</li>)}
     </ul>
-
-    <details class="kita-details" id={`details-${loc.id}`}>
-      <summary class="kita-toggle">
-        <span class="kita-toggle-label kita-toggle-label--more">{t.kitas.moreLabel} {loc.name}</span>
-        <span class="kita-toggle-label kita-toggle-label--less">{t.kitas.lessLabel}</span>
-        <Icon name="chevron-right" size={18} class="kita-toggle-icon" />
-      </summary>
-
-      <div class="kita-details-inner">
-        <div class="kita-details-content">
-          {paragraphs.slice(1).map((p) => <p class="kita-p">{p}</p>)}
-
-          <LeafletMap
-            id={`map-${loc.id}`}
-            lat={loc.lat}
-            lng={loc.lng}
-            title={`Spielart ${loc.name}`}
-            address={addressLine}
-            accent={loc.accent}
-            label={mapLabel}
-            directionsHref={loc.directions}
-            directionsLabel={t.map.route}
-          />
-
-          <div class="kita-contact">
-            <ul class="kita-lines">
-              <li><Icon name="map-pin" size={18} /><span>{addressLine}</span></li>
-              <li><Icon name="phone" size={18} /><a href={`tel:${loc.phoneHref}`}>{loc.phone}</a></li>
-              <li><Icon name="mail" size={18} /><a href={`mailto:${loc.email}`}>{loc.email}</a></li>
-            </ul>
-
-            <a class="btn btn--accent btn--block btn--lg kita-enroll" href={loc.kigaroo} target="_blank" rel="noopener noreferrer">
-              {t.contact.register}<Icon name="external-link" size={18} />
-            </a>
-            <p class="kita-kigaroo">{t.contact.kigaroo}</p>
-          </div>
-        </div>
-      </div>
-    </details>
   </div>
 </article>
 
@@ -89,7 +46,7 @@ const mapLabel = loc.id === 'kaethe' ? t.a11y.mapKaethe : t.a11y.mapElsa;
   .kita-p { color: var(--ink-muted); }
   .kita-p + .kita-p { margin-top: 0.8rem; }
 
-  .kita-pills { margin: 1.3rem 0 1.6rem; }
+  .kita-pills { margin: 1.3rem 0 0.25rem; }
   .kita-pill { background: color-mix(in srgb, var(--accent) 10%, #fff); border-color: color-mix(in srgb, var(--accent) 30%, transparent); }
   .kita-pill::before {
     content: "";
@@ -98,63 +55,4 @@ const mapLabel = loc.id === 'kaethe' ? t.a11y.mapKaethe : t.a11y.mapElsa;
     border-radius: 50%;
     background: var(--accent);
   }
-
-  .kita-contact { margin-top: 1.5rem; }
-  .kita-lines { display: grid; gap: 0.55rem; margin-bottom: 1.25rem; }
-  .kita-lines li { display: flex; align-items: flex-start; gap: 0.6rem; }
-  .kita-lines :global(svg) { color: var(--accent); margin-top: 0.15rem; flex: none; }
-  .kita-lines a { text-decoration: underline; text-decoration-color: var(--hairline); text-underline-offset: 3px; }
-  .kita-lines a:hover { text-decoration-color: var(--accent); }
-
-  .kita-enroll { margin-top: 0.25rem; }
-  .kita-kigaroo { font-size: 0.82rem; color: var(--ink-faint); margin-top: 0.7rem; text-align: center; }
-
-  /* ---------- Progressive disclosure ---------- */
-  .kita-details { margin-top: 1.4rem; border-top: 1px solid var(--hairline); }
-
-  .kita-toggle {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.9rem 0.1rem;
-    min-height: 44px;
-    cursor: pointer;
-    font-weight: 600;
-    font-size: 0.95rem;
-    color: var(--moss);
-    list-style: none;
-  }
-  .kita-toggle::-webkit-details-marker { display: none; }
-  .kita-toggle::marker { content: ""; }
-
-  .kita-toggle-icon {
-    margin-left: auto;
-    flex: none;
-    color: var(--accent);
-    transform: rotate(90deg);
-    transition: transform 0.3s var(--ease);
-  }
-  .kita-details[open] .kita-toggle-icon { transform: rotate(-90deg); }
-
-  .kita-toggle-label--less { display: none; }
-  .kita-details[open] .kita-toggle-label--more { display: none; }
-  .kita-details[open] .kita-toggle-label--less { display: inline; }
-
-  .kita-details-inner {
-    display: grid;
-    grid-template-rows: 0fr;
-    opacity: 0;
-    visibility: hidden;
-    transition: grid-template-rows 0.4s var(--ease), opacity 0.3s var(--ease),
-      visibility 0.4s allow-discrete;
-  }
-  .kita-details[open] > .kita-details-inner {
-    grid-template-rows: 1fr;
-    opacity: 1;
-    visibility: visible;
-  }
-  @starting-style {
-    .kita-details[open] > .kita-details-inner { grid-template-rows: 0fr; opacity: 0; visibility: hidden; }
-  }
-  .kita-details-content { overflow: hidden; min-height: 0; padding-top: 1.2rem; }
 </style>

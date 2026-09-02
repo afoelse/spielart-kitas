@@ -2,28 +2,25 @@
 import type { Dict } from '../i18n';
 import { LOCATIONS, type LocationId } from '../data/site';
 import KitaCard from './KitaCard.astro';
-import Icon from './Icon.astro';
 
 interface Props { t: Dict }
 const { t } = Astro.props;
 
 // Resolve each location's content concretely (Käthe has pill4).
 const content: Record<LocationId, {
-  eyebrow: string; title: string; paragraphs: string[]; pills: string[]; switch: string;
+  eyebrow: string; title: string; paragraphs: string[]; pills: string[];
 }> = {
   kaethe: {
     eyebrow: t.kaethe.eyebrow,
     title: t.kaethe.title,
     paragraphs: [t.kaethe.text1, t.kaethe.text2],
     pills: [t.kaethe.pill1, t.kaethe.pill2, t.kaethe.pill3, t.kaethe.pill4],
-    switch: t.kaethe.switch,
   },
   elsa: {
     eyebrow: t.elsa.eyebrow,
     title: t.elsa.title,
     paragraphs: [t.elsa.text1, t.elsa.text2],
     pills: [t.elsa.pill1, t.elsa.pill2, t.elsa.pill3],
-    switch: t.elsa.switch,
   },
 };
 ---
@@ -33,36 +30,6 @@ const content: Record<LocationId, {
       <p class="eyebrow">{t.kitas.eyebrow}</p>
       <h2>{t.kitas.title}</h2>
       <p class="lead">{t.kitas.intro}</p>
-    </div>
-
-    <div id="kontakt" class="kita-quicknav" data-reveal aria-label={t.kitas.switchLabel}>
-      <p class="quicknav-label">{t.contact.eyebrow}</p>
-      <div class="quicknav-grid">
-        {
-          LOCATIONS.map((loc, i) => (
-            <div class="quicknav-card" style={`--accent: ${loc.accent}`}>
-              <a
-                class:list={['quicknav-link', { 'is-active': i === 0 }]}
-                data-segment={loc.id}
-                href={`#${loc.id}`}
-                aria-current={i === 0 ? 'true' : undefined}
-              >
-                <span class="segment-dot" aria-hidden="true" />
-                <span class="quicknav-name">{content[loc.id].switch}</span>
-                <Icon name="arrow-right" size={16} class="quicknav-arrow" />
-              </a>
-              <a
-                class="quicknav-register"
-                href={loc.kigaroo}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {t.contact.register}<Icon name="external-link" size={14} />
-              </a>
-            </div>
-          ))
-        }
-      </div>
     </div>
 
     <div class="kitas-grid">
@@ -83,137 +50,10 @@ const content: Record<LocationId, {
 </section>
 
 <style>
-  .kita-quicknav { margin-bottom: clamp(2rem, 4vw, 3rem); }
-
-  .quicknav-label {
-    text-align: center;
-    font-size: 0.78rem;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--ink-faint);
-    margin-bottom: 0.9rem;
-  }
-
-  .quicknav-grid {
-    display: grid;
-    gap: 0.85rem;
-    grid-template-columns: 1fr;
-  }
-  @media (min-width: 640px) {
-    .quicknav-grid { grid-template-columns: repeat(2, 1fr); }
-  }
-
-  .quicknav-card {
-    display: flex;
-    align-items: stretch;
-    background: #fff;
-    border: 1px solid var(--hairline);
-    border-radius: var(--r-md);
-    box-shadow: var(--shadow-sm);
-    overflow: hidden;
-    transition: box-shadow 0.2s ease, border-color 0.2s ease;
-  }
-  .quicknav-card:hover {
-    border-color: color-mix(in srgb, var(--accent) 45%, var(--hairline));
-    box-shadow: var(--shadow-md);
-  }
-
-  .quicknav-link {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    flex: 1;
-    min-width: 0;
-    padding: 0.9rem 1rem;
-    font-weight: 600;
-    font-size: 0.95rem;
-    color: var(--ink);
-  }
-  .segment-dot { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--accent); flex: none; }
-  .quicknav-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .quicknav-arrow {
-    margin-left: auto;
-    flex: none;
-    color: var(--accent);
-    transition: transform 0.2s ease;
-  }
-  .quicknav-card:hover .quicknav-arrow { transform: translateX(3px); }
-  .quicknav-link.is-active { background: color-mix(in srgb, var(--accent) 10%, #fff); }
-
-  .quicknav-register {
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-    flex: none;
-    padding: 0.9rem 1.1rem;
-    font-weight: 600;
-    font-size: 0.85rem;
-    color: var(--ink);
-    background: color-mix(in srgb, var(--accent) 14%, #fff);
-    border-left: 1px solid var(--hairline);
-    white-space: nowrap;
-  }
-  .quicknav-register:hover { background: color-mix(in srgb, var(--accent) 24%, #fff); }
-  .quicknav-register svg { color: var(--accent); }
-
-  @media (max-width: 400px) {
-    .quicknav-register span,
-    .quicknav-register { font-size: 0.8rem; padding-inline: 0.8rem; }
-  }
-
   .kitas-grid {
     display: grid;
     gap: clamp(1.5rem, 3vw, 2.25rem);
     grid-template-columns: 1fr;
     align-items: start;
   }
-  @media (min-width: 960px) {
-    .kitas-grid { grid-template-columns: repeat(2, 1fr); }
-  }
 </style>
-
-<script>
-  const segments = document.querySelectorAll<HTMLElement>('.quicknav-link[data-segment]');
-  const sections = document.querySelectorAll<HTMLElement>('[data-kita]');
-  if (segments.length && sections.length && 'IntersectionObserver' in window) {
-    const setActive = (name: string) => {
-      segments.forEach((seg) => {
-        const active = seg.dataset.segment === name;
-        seg.classList.toggle('is-active', active);
-        if (active) seg.setAttribute('aria-current', 'true');
-        else seg.removeAttribute('aria-current');
-      });
-    };
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) setActive((entry.target as HTMLElement).dataset.kita!);
-        });
-      },
-      { rootMargin: '-40% 0px -55% 0px' },
-    );
-    sections.forEach((sec) => io.observe(sec));
-  }
-
-  // Deep-linking to #kaethe / #elsa should also expand that card's detail
-  // region — the anchor sits above the collapsible part, so the native
-  // fragment scroll always lands correctly regardless of expand state.
-  const expandForHash = (hash: string) => {
-    const id = hash.replace('#', '');
-    if (id !== 'kaethe' && id !== 'elsa') return;
-    const details = document.getElementById(`details-${id}`) as HTMLDetailsElement | null;
-    if (details) details.open = true;
-  };
-
-  if (location.hash) expandForHash(location.hash);
-
-  document.querySelectorAll<HTMLAnchorElement>('a[href*="#kaethe"], a[href*="#elsa"]').forEach((a) => {
-    a.addEventListener('click', () => {
-      const hash = new URL(a.href, location.href).hash;
-      expandForHash(hash);
-    });
-  });
-
-  window.addEventListener('hashchange', () => expandForHash(location.hash));
-</script>
